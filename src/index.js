@@ -242,7 +242,7 @@ export function markedVariables() {
 				const codeBlockSkip  = /^(?: {4}[^\n]+(?:\n(?: *(?:\n|$))*)?)+|^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})(?:[^\n]*)(?:\n|$)(?:|(?:[\s\S]*?)(?:\n|$))(?: {0,3}\2[~`]* *(?=\n|$))|`[^`]*?`/;
 				const varLabelRegex  = /([!$]?)\[((?!\s*\])(?:\\.|[^\[\]\\])+)\]/;                              // Matches [var] or ![var] or $[var], 3[4]
 				const blockDefRegex  = new RegExp(
-										`:((?:\\n? *[^\\s].*)+?)(?=\\n${varLabelRegex.source}:|\\n\\n|$(?!\n))` // Matches : block definitions,       3[4]: 5
+										`:((?:\\n?(?=[^\\n]*[^\\s])[^\\n]*)+?)(?=\\n${varLabelRegex.source}:|\\n\\s*$|$(?!\\n))` // Matches : block definitions,       3[4]: 5
 										); 
 				const inlineDefRegex = /\(([^\n]+)\)/;                                                          // Matches (inline definitions),      3[4](8)
 

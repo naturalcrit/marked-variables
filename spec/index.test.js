@@ -37,6 +37,34 @@ describe('Block-level variables', ()=>{
 		expect(rendered).toMatchSnapshot();
 	});
 
+	it('Handles variable assignment and recall with simple text ending in whitespace', function() {
+		const source = dedent`
+			[var]: string with two spaces after   
+
+			$[var]`;
+		const rendered = Markdown(source).trimReturns();
+		expect(rendered).toMatchSnapshot();
+	});
+
+	it('Handles variable assignment and recall with simple text starting with no whitespace', function() {
+		const source = dedent`
+			[var]:string
+
+			$[var]`;
+		const rendered = Markdown(source).trimReturns();
+		expect(rendered).toMatchSnapshot();
+	});
+
+	it('Handles variable assignment and recall with simple text on next line with starting whitespace', function() {
+		const source = dedent`
+			[var]:
+			   string
+			
+			$[var]`;
+		const rendered = Markdown(source).trimReturns();
+		expect(rendered).toMatchSnapshot();
+	});
+
 	it('Handles variable assignment and recall with multiline string', function() {
 		const source = dedent`
 			[var]: string
@@ -95,6 +123,15 @@ describe('Block-level variables', ()=>{
 			$[var2]
 			$[var3]
 			$[var4]`;
+		const rendered = Markdown(source).trimReturns();
+		expect(rendered).toMatchSnapshot();
+	});
+
+	it('Handles variable assignments interrupted by whitespace-only lines', function() {
+		const source = dedent`
+			[var1]: next line contains two spaces
+			  
+			$[var1]`;
 		const rendered = Markdown(source).trimReturns();
 		expect(rendered).toMatchSnapshot();
 	});
