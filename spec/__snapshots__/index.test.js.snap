@@ -16,7 +16,15 @@ exports[`Block-level variables Handles variable assignment and recall with multi
 
 exports[`Block-level variables Handles variable assignment and recall with simple text 1`] = `"<p>string</p>"`;
 
+exports[`Block-level variables Handles variable assignment and recall with simple text ending in whitespace 1`] = `"<p>string with two spaces after</p>"`;
+
+exports[`Block-level variables Handles variable assignment and recall with simple text on next line with starting whitespace 1`] = `"<p>string</p>"`;
+
+exports[`Block-level variables Handles variable assignment and recall with simple text starting with no whitespace 1`] = `"<p>string</p>"`;
+
 exports[`Block-level variables Handles variable assignment and recall with tables 1`] = `"<h5>Title</h5><table><thead><tr><th align="left">H1</th><th align="center">H2</th></tr></thead><tbody><tr><td align="left">A</td><td align="center">B</td></tr><tr><td align="left">C</td><td align="center">D</td></tr></tbody></table>"`;
+
+exports[`Block-level variables Handles variable assignments interrupted by whitespace-only lines 1`] = `"<p>next line contains two spaces</p>"`;
 
 exports[`Block-level variables Handles variable reassignment 1`] = `"<p>one</p><p>two</p>"`;
 
